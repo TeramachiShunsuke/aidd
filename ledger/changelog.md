@@ -2,7 +2,7 @@
 id: LEDGER-CHANGELOG
 title: Knowledge base changelog
 status: active
-last_reviewed: 2026-08-20
+last_reviewed: 2026-08-25
 owners:
   - TeramachiShunsuke
 tags:
@@ -13,6 +13,10 @@ tags:
 # Changelog
 
 知識ベース自体の注目すべき変更。新しいエントリを上に追記する。
+
+## 2026-08-25
+
+- 「この考え方をプラグインとして配る」構想の評価: EVID-00037（`status: draft`）と REV-00011。プラグイン規格（Agent Plugins 1.0.0 / Cursor Plugins / Claude Code plugins）が運べるのは skill と MCP サーバだけで、evidence / ADR / ledger / 検査は運べない。現行 skill 18 件はすべて plugin root の外（`../../../playbook/…`）を参照するため、そのままでは入らない。敵対レビューの判定は「kernel 全体の同梱（C 案）は採らない、入口と MCP に限る B 案のみ検討に値する、着手は roadmap 1-4 の試走後」。OQ-00044 を追加し、OQ-00041 に 4 つ目の選択肢としてリンク。CLAIM-00038（草案依存）を追加。roadmap 2-2 の選択肢と錨を更新。決定（ADR 化）と EVID-00037 の status 遷移は人間（ADR-00017）
 
 ## 2026-08-20
 

@@ -2,7 +2,7 @@
 id: LEDGER-OQ
 title: Open questions
 status: active
-last_reviewed: 2026-08-20
+last_reviewed: 2026-08-25
 owners:
   - TeramachiShunsuke
 tags:
@@ -44,8 +44,9 @@ tags:
 - OQ-00034: PF が git に PR を出すときの GitHub 主体は何か？ IdP ユーザーに紐づく GitHub App の代行か、共通サービスアカウントか。認証情報は git に置かない前提で決める。特定 IdP 名には固定しない（evidence:EVID-00028 EVID-00029 adr:ADR-00020 REV-00007）
 - OQ-00038: エージェント可呼び面の配布は、CLI を先に配って MCP を後から薄く被せるか、最初から CLI+MCP を同梱するか？（契約の意味体系は同一。adr:ADR-00023 evidence:EVID-00031）
 - OQ-00040: 受け入れ条件のブラッシュアップで既定にした「3 巡・観点 6 つ・等級 3 段」は妥当か？ 実案件で巡回数・残った P0/P1・PdO の回答所要を測って見直す（現状は経験則。evidence:EVID-00032 adr:ADR-00024、粒度は OQ-00022、効果測定は OQ-00017 と同根）
-- OQ-00041: kernel の skill を案件（spec）リポのエージェントへどう届けるか？ AGENTS.md から kernel URL を参照するだけか、SKILL.md をコピーしてリンクを URL に書き換えるか、submodule か。コピーは手順の二重管理ではないが skill 本文のドリフトは起きうる（現状は PB-00021 手順 7 が URL 参照のみ、コピー禁止としている。adr:ADR-00009 ADR-00011 ADR-00019 ADR-00024）
+- OQ-00041: kernel の skill を案件（spec）リポのエージェントへどう届けるか？ AGENTS.md から kernel URL を参照するだけか、SKILL.md をコピーしてリンクを URL に書き換えるか、submodule か。コピーは手順の二重管理ではないが skill 本文のドリフトは起きうる（現状は PB-00021 手順 7 が URL 参照のみ、コピー禁止としている。4 つ目の案「プラグインとして配る」は OQ-00044。adr:ADR-00009 ADR-00011 ADR-00019 ADR-00024）
 - OQ-00043: モデル階層（S / M / L）× effort の既定表と昇格規則は妥当か？ PR 本文「モデル」節の 5 項目（種別・初回階層 / effort・自動検査の初回合否・再試行回数・最終階層）を案件で集計し、初回合格率と昇格回数で見直す（現状は経験則と 1 : 2 : 5 の価格比。evidence:EVID-00035 adr:ADR-00027、ロードマップ 2-3）
+- OQ-00044: kernel をプラグイン（オープン標準の Agent Plugins、または Cursor / Claude Code の固有形式）として配る選択肢を採るか？ 採るなら範囲を「案件向け skill の部分集合 + kernel を読む MCP アダプタ」に限り、kernel 全体（playbook / templates / CI スクリプト）の同梱は採らないか。着手条件を roadmap 1-4 の試走完了と OQ-00038 の決着に置くか。採るときの設計制約（skill に手順を書き写さない、hooks / bin を配らない、`skills/` は正本への symlink、version は kernel の tag に一致）を ADR の条項にするか（プラグインが運べるのは skill と MCP だけで、evidence / ADR / ledger / 検査は運べない。現行 skill は 18 件すべてが plugin root の外を参照する。evidence:EVID-00037 adr:ADR-00009 ADR-00011 ADR-00019 ADR-00023 REV-00011、OQ-00041 の 4 つ目の案、ロードマップ 2-2）
 
 ## Resolved
 

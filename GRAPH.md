@@ -12,21 +12,21 @@
 | 区分 | 件数 |
 | --- | --- |
 | ノード: adr | 27 |
-| ノード: claim | 37 |
-| ノード: evidence | 36 |
-| ノード: external | 4 |
+| ノード: claim | 38 |
+| ノード: evidence | 37 |
+| ノード: external | 5 |
 | ノード: ledger | 5 |
-| ノード: open-question | 43 |
+| ノード: open-question | 44 |
 | ノード: playbook | 24 |
-| ノード: reviews | 10 |
+| ノード: reviews | 11 |
 | ノード: root | 5 |
 | ノード: skill | 18 |
-| 辺: anchor | 76 |
+| 辺: anchor | 78 |
 | 辺: entrypoint | 18 |
-| 辺: links | 1101 |
-| 辺: related | 424 |
-| ノード合計 | 209 |
-| 辺合計 | 1619 |
+| 辺: links | 1146 |
+| 辺: related | 440 |
+| ノード合計 | 214 |
+| 辺合計 | 1682 |
 
 ## 根拠グラフ（決定と根拠）
 
@@ -248,16 +248,16 @@ graph LR
 
 | ID | 被参照 | 参照 | タイトル |
 | --- | --- | --- | --- |
-| LEDGER-OQ | 49 | 0 | Open questions |
+| LEDGER-OQ | 61 | 0 | Open questions |
 | ADR-00008 | 48 | 16 | SDD の spec 成果物と知識ベースを、双方向の受け渡しで接続する |
+| ADR-00019 | 46 | 27 | 働き方の kernel と案件の考え方を別権威にし、evidence は下書きから入る |
 | ADR-00014 | 43 | 21 | 実装スペックを契約・決定・振る舞いに分け、不可逆な箇所にだけ設計を残す |
-| ADR-00019 | 43 | 27 | 働き方の kernel と案件の考え方を別権威にし、evidence は下書きから入る |
 | PB-00013 | 41 | 12 | 受け入れ例から TDD を始める |
 | ADR-00006 | 39 | 17 | 文脈を Tier 0〜3 に分け、ロード順を固定する |
 | ADR-00020 | 39 | 36 | 認証は git の外の IdP、git は認証情報を使わず、PF は汎用クライアントとする |
+| ADR-00017 | 37 | 16 | 機械は事実の記録と検出に限り、status の遷移は人間が行う |
 | ADR-00025 | 37 | 31 | 開発の作業単位は受け入れ例に揃え、タスク分解・担当・コミット・命名・PR 規模を機械検査できる規約で統制する |
 | ADR-00010 | 36 | 19 | 知識グラフを構造層と意味層に分け、構造層だけを CI に置く |
-| ADR-00017 | 35 | 16 | 機械は事実の記録と検出に限り、status の遷移は人間が行う |
 
 ## レビュー信号
 
@@ -314,6 +314,7 @@ graph LR
 | OQ-00034 | PF が git に PR を出すときの GitHub 主体は何か？ IdP ユーザーに紐づく GitHub App の代行か、共通サービスアカウントか。認証情報は git に置かない前提で決める。特定 IdP 名には固定しない（evidence:EVID-00028 EVID-00029 adr:ADR-00020 REV-00007） |
 | OQ-00038 | エージェント可呼び面の配布は、CLI を先に配って MCP を後から薄く被せるか、最初から CLI+MCP を同梱するか？（契約の意味体系は同一。adr:ADR-00023 evidence:EVID-00031） |
 | OQ-00040 | 受け入れ条件のブラッシュアップで既定にした「3 巡・観点 6 つ・等級 3 段」は妥当か？ 実案件で巡回数・残った P0/P1・PdO の回答所要を測って見直す（現状は経験則。evidence:EVID-00032 adr:ADR-00024、粒度は OQ-00022、効果測定は OQ-00017 と同根） |
-| OQ-00041 | kernel の skill を案件（spec）リポのエージェントへどう届けるか？ AGENTS.md から kernel URL を参照するだけか、SKILL.md をコピーしてリンクを URL に書き換えるか、submodule か。コピーは手順の二重管理ではないが skill 本文のドリフトは起きうる（現状は PB-00021 手順 7 が URL 参照のみ、コピー禁止としている。adr:ADR-00009 ADR-00011 ADR-00019 ADR-00024） |
+| OQ-00041 | kernel の skill を案件（spec）リポのエージェントへどう届けるか？ AGENTS.md から kernel URL を参照するだけか、SKILL.md をコピーしてリンクを URL に書き換えるか、submodule か。コピーは手順の二重管理ではないが skill 本文のドリフトは起きうる（現状は PB-00021 手順 7 が URL 参照のみ、コピー禁止としている。4 つ目の案「プラグインとして配る」は OQ-00044。adr:ADR-00009 ADR-00011 ADR-00019 ADR-00024） |
 | OQ-00043 | モデル階層（S / M / L）× effort の既定表と昇格規則は妥当か？ PR 本文「モデル」節の 5 項目（種別・初回階層 / effort・自動検査の初回合否・再試行回数・最終階層）を案件で集計し、初回合格率と昇格回数で見直す（現状は経験則と 1 : 2 : 5 の価格比。evidence:EVID-00035 adr:ADR-00027、ロードマップ 2-3） |
+| OQ-00044 | kernel をプラグイン（オープン標準の Agent Plugins、または Cursor / Claude Code の固有形式）として配る選択肢を採るか？ 採るなら範囲を「案件向け skill の部分集合 + kernel を読む MCP アダプタ」に限り、kernel 全体（playbook / templates / CI スクリプト）の同梱は採らないか。着手条件を roadmap 1-4 の試走完了と OQ-00038 の決着に置くか。採るときの設計制約（skill に手順を書き写さない、hooks / bin を配らない、`skills/` は正本への symlink、version は kernel の tag に一致）を ADR の条項にするか（プラグインが運べるのは skill と MCP だけで、evidence / ADR / ledger / 検査は運べない。現行 skill は 18 件すべてが plugin root の外を参照する。evidence:EVID-00037 adr:ADR-00009 ADR-00011 ADR-00019 ADR-00023 REV-00011、OQ-00041 の 4 つ目の案、ロードマップ 2-2） |
 
