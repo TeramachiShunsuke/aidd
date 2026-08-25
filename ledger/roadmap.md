@@ -2,7 +2,7 @@
 id: LEDGER-ROADMAP
 title: Roadmap
 status: active
-last_reviewed: 2026-08-20
+last_reviewed: 2026-08-25
 owners:
   - TeramachiShunsuke
 tags:
@@ -27,7 +27,7 @@ tags:
 | # | 項目 | 錨 | 完了条件 | 依存 |
 | --- | --- | --- | --- | --- |
 | 2-1 | 巡回数 3・回答期限 5 営業日・観点 6 つの見直し | [OQ-00040](open-questions.md) / [OQ-00022](open-questions.md) | 2 機能以上の記録（巡数・残 P0・回答所要）を集計し、既定値を確定または変更 | 1-4 |
-| 2-2 | kernel skill の案件リポへの配布方法 | [OQ-00041](open-questions.md) / [ADR-00009](../adr/00009-skills-as-playbook-entrypoints.md) / [ADR-00011](../adr/00011-cross-tool-agent-integration.md) | URL 参照 / コピー / submodule のいずれかを ADR で決める | 1-4 |
+| 2-2 | kernel skill の案件リポへの配布方法 | [OQ-00041](open-questions.md) / [OQ-00044](open-questions.md) / [ADR-00009](../adr/00009-skills-as-playbook-entrypoints.md) / [ADR-00011](../adr/00011-cross-tool-agent-integration.md) / [EVID-00037](../evidence/00037-plugin-formats-carry-skills-and-mcp-not-the-corpus.md) | URL 参照 / コピー / submodule / プラグイン（範囲は入口と MCP に限る。[REV-00011](../reviews/00011-kernel-as-plugin-adversarial-review.md) の設計制約 6 項目を条項にする）のいずれかを ADR で決める | 1-4 |
 | 2-3 | モデル階層ごとの初回合格率・昇格回数の集計 | [OQ-00043](open-questions.md) / [ADR-00027](../adr/00027-cost-and-context-per-task.md) | PR 本文「モデル」節の記録が 20 件以上溜まり、既定の階層表と昇格規則を確定または変更 | 1-4 |
 | 2-4 | Graphify `--code-only` / `affected` の実リポでの再現率（言語別） | [EVID-00036](../evidence/00036-graphify-code-only-yields-impact-sets-in-five-languages.md) / [EVID-00013](../evidence/00013-graphify-needs-llm-for-docs.md) | 玩具サンプルでの動作は EVID-00036 で確認済み。実リポ 1 つ以上で `affected` の出力と実際の変更ファイルを比較し、evidence に追記 | 1-4 |
 | 2-5 | PR 規模 400 行 / 20 ファイルと共有ファイル一覧の見直し | [ADR-00025](../adr/00025-control-work-units-commits-prs.md) / [EVID-00033](../evidence/00033-work-units-align-to-acceptance-and-small-prs.md) | 超過 PR の件数と理由、合流後に赤くなった件数を集計し、既定値を確定または変更 | 1-4 |

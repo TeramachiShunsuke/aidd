@@ -2,7 +2,7 @@
 id: LEDGER-CLAIMS
 title: Claims ledger
 status: active
-last_reviewed: 2026-08-20
+last_reviewed: 2026-08-25
 owners:
   - TeramachiShunsuke
 tags:
@@ -55,3 +55,4 @@ tags:
 - [ ] CLAIM-00035: 作業単位は受け入れ例に揃え（1 行 = 外側テスト 1 つ、Story = 代表例と付随する境界・反例の束）、命名は Conventional Commits + Issue キー、1 Story = 1 PR（backport のみ例外）、規模は既定値で止め、出荷は Epic 単位。進行の状態は Jira、内容は git、設計原文は Confluence — evidence:EVID-00033 adr:ADR-00025 url:https://www.conventionalcommits.org/en/v1.0.0/
 - [ ] CLAIM-00036: TDD ループの形と 1 コマンドの品質ゲート（整形 → 静的検査 → 単体 → 外側）は言語横断で固定し、道具の銘柄は案件が選ぶ — evidence:EVID-00034 adr:ADR-00026
 - [ ] CLAIM-00037: エージェントのモデル階層と effort はタスク種別（機械的 / 閉じた生成 / 判断・批評 / 人の決定）で既定を決め、昇格は検査の失敗で行う。文脈は決定的なコードグラフの影響範囲に絞り、常時注入しない — evidence:EVID-00035 evidence:EVID-00036 evidence:EVID-00013 adr:ADR-00027
+- [ ] CLAIM-00038: プラグイン規格が運べる部品は skill と MCP サーバ（クライアント固有形式では加えて規則・フック・実行ファイル）であり、evidence / ADR / ledger / 検査は部品として存在しない。plugin root の外へ出る参照は規格が拒否する — evidence:EVID-00037 url:https://agent-plugins.org/specification （EVID-00037 が `draft` のため草案依存。配布方法の決定は OQ-00044）

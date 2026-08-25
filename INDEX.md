@@ -22,10 +22,10 @@
 | ROOT-README | aidd | [README.md](README.md) | - | - |
 | ROOT-SETUP | SETUP — 最低限の利用と、改善できる理解 | [SETUP.md](SETUP.md) | - | - |
 | LEDGER-ATTESTATIONS | Review attestations ledger | [ledger/attestations.md](ledger/attestations.md) | active | 2026-08-19 |
-| LEDGER-CHANGELOG | Knowledge base changelog | [ledger/changelog.md](ledger/changelog.md) | active | 2026-08-20 |
-| LEDGER-CLAIMS | Claims ledger | [ledger/claims.md](ledger/claims.md) | active | 2026-08-20 |
-| LEDGER-OQ | Open questions | [ledger/open-questions.md](ledger/open-questions.md) | active | 2026-08-20 |
-| LEDGER-ROADMAP | Roadmap | [ledger/roadmap.md](ledger/roadmap.md) | active | 2026-08-20 |
+| LEDGER-CHANGELOG | Knowledge base changelog | [ledger/changelog.md](ledger/changelog.md) | active | 2026-08-25 |
+| LEDGER-CLAIMS | Claims ledger | [ledger/claims.md](ledger/claims.md) | active | 2026-08-25 |
+| LEDGER-OQ | Open questions | [ledger/open-questions.md](ledger/open-questions.md) | active | 2026-08-25 |
+| LEDGER-ROADMAP | Roadmap | [ledger/roadmap.md](ledger/roadmap.md) | active | 2026-08-25 |
 
 Skills（起動時は `description` のみロードされる。本文は一致時に読まれる）:
 
@@ -146,6 +146,7 @@ Skills（起動時は `description` のみロードされる。本文は一致�
 | EVID-00034 | 主要言語のテスト・整形・静的検査の道具は各エコシステムで収束しており、TDD ループの形は言語をまたいで同じである | [evidence/00034-language-toolchains-converge-loop-shape-is-shared.md](evidence/00034-language-toolchains-converge-loop-shape-is-shared.md) | active | 2026-08-20 |
 | EVID-00035 | エージェント作業のコストは判断の難しさに比例し作業量には比例しない。検査で正誤が決まる作業は安い階層で足り、文脈は影響範囲で絞れる | [evidence/00035-cost-follows-judgment-not-volume-context-is-scopeable.md](evidence/00035-cost-follows-judgment-not-volume-context-is-scopeable.md) | active | 2026-08-20 |
 | EVID-00036 | Graphify の --code-only は Java / Python / TS / JS / Go のコードから LLM なしで参照グラフを出し、affected で変更起点の影響範囲を列挙できる | [evidence/00036-graphify-code-only-yields-impact-sets-in-five-languages.md](evidence/00036-graphify-code-only-yields-impact-sets-in-five-languages.md) | active | 2026-08-20 |
+| EVID-00037 | プラグイン規格が運べるのは skill と MCP であり、KB 本体と検査は運べない | [evidence/00037-plugin-formats-carry-skills-and-mcp-not-the-corpus.md](evidence/00037-plugin-formats-carry-skills-and-mcp-not-the-corpus.md) | draft | 2026-08-25 |
 | REV-00001 | Bootstrap design review | [reviews/00001-bootstrap-design-review.md](reviews/00001-bootstrap-design-review.md) | active | 2026-08-19 |
 | REV-00002 | Tier / 生成インデックス / SDD 接続 / skills 導入レビュー | [reviews/00002-index-sdd-skills-tier-review.md](reviews/00002-index-sdd-skills-tier-review.md) | active | 2026-08-19 |
 | REV-00003 | 参照グラフによる初回の構造レビュー | [reviews/00003-first-graph-review.md](reviews/00003-first-graph-review.md) | active | 2026-08-19 |
@@ -156,6 +157,7 @@ Skills（起動時は `description` のみロードされる。本文は一致�
 | REV-00008 | PF クライアント表面（IDE 拡張 → アプリ / Web / CLI）構想に対する敵対レビュー | [reviews/00008-client-surface-adversarial-review.md](reviews/00008-client-surface-adversarial-review.md) | active | 2026-08-19 |
 | REV-00009 | リポジトリ全体の批判レビューと矛盾点検（PF 草案取り込み後） | [reviews/00009-repo-consistency-adversarial-review.md](reviews/00009-repo-consistency-adversarial-review.md) | active | 2026-08-19 |
 | REV-00010 | PdO 設計 → 受け入れ条件ワークフロー（ADR-00024 / PB-00020）の批判レビュー 3 巡 | [reviews/00010-pdo-to-acceptance-workflow-review.md](reviews/00010-pdo-to-acceptance-workflow-review.md) | active | 2026-08-19 |
+| REV-00011 | AIDD の考え方をプラグインとして配る構想に対する敵対レビュー | [reviews/00011-kernel-as-plugin-adversarial-review.md](reviews/00011-kernel-as-plugin-adversarial-review.md) | active | 2026-08-25 |
 
 ## 内訳
 
@@ -164,9 +166,9 @@ Skills（起動時は `description` のみロードされる。本文は一致�
 | Tier 0 | 2 |
 | Tier 1 | 9 |
 | Tier 2 | 51 |
-| Tier 3 | 46 |
-| status: active | 97 |
+| Tier 3 | 48 |
+| status: active | 98 |
 | status: frozen | 5 |
-| status: draft | 0 |
+| status: draft | 1 |
 | status: deprecated | 0 |
 | skills | 18 |
